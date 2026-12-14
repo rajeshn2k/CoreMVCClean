@@ -1,4 +1,5 @@
 using Serilog.Context;
+using System.Security.Claims;
 
 namespace Core.MVC.Clean
 {
@@ -29,7 +30,13 @@ namespace Core.MVC.Clean
             //application should read this correlation id and pass it to downstream (ex:API)
             context.Items[CorrelationIdItemKey] = correlationId;
 
+            var userId = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "Anonymous";
+
             using (LogContext.PushProperty("CorrelationId", correlationId))
+            //Additional Information
+            using (LogContext.PushProperty("UserId", userId))
+            using (LogContext.PushProperty("RequestPath", context.Request.Path))
+            using (LogContext.PushProperty("RequestMethod", context.Request.Method))
             {
                 context.Response.OnStarting(() =>
                 {

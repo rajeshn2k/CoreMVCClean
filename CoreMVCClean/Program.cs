@@ -37,9 +37,13 @@ namespace Core.MVC.Clean
 
             app.UseMiddleware<CorrelationIdMiddleware>();
 
+
+            // Serilog request logging
+            app.UseCustomSerilogRequestLogging();
+
             //DON'T DO THIS as GlobalExceptionHandler handles error and redirection
             //app.UseExceptionHandler("/Home/Error");
-            
+
             app.UseMiddleware<GlobalExceptionHandler>();
 
             // Configure the HTTP request pipeline.

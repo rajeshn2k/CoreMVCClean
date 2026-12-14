@@ -3,3 +3,10 @@ POWERSHEL COMMAND
 Install-Package Newtonsoft.Json
 
 Install-Package Serilog.Sinks.File
+Install-Package Serilog.AspNetCore
+Install-Package Serilog.Enrichers.Environment
+Install-Package Serilog.Enrichers.Process
+Install-Package Serilog.Enrichers.Thread
+Install-Package Serilog.Settings.Configuratio
+Install-Package Serilog.Sinks.Console
+Install-Package Serilog
