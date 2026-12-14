@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Logging;
 
 namespace Core.Library.Clean.AdditionalService
 {
@@ -7,9 +6,8 @@ namespace Core.Library.Clean.AdditionalService
     {
         public BookDirector(
             HttpClient _httpClient, 
-            IHttpContextAccessor _httpContextAccessor,
-            ILogger<BookDirector> logger) 
-            : base(_httpClient, _httpContextAccessor, logger)
+            IHttpContextAccessor _httpContextAccessor) 
+            : base(_httpClient, _httpContextAccessor)
         {
             Console.WriteLine(httpClient.BaseAddress);
         }
@@ -19,8 +17,7 @@ namespace Core.Library.Clean.AdditionalService
             AddCorrelationIdHeader();
             var requestUrl = "";
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.GetAsync(requestUrl, CancellationToken.None)
+            using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<IEnumerable<BookDTO>>(response, cancellationToken);
@@ -31,8 +28,7 @@ namespace Core.Library.Clean.AdditionalService
             AddCorrelationIdHeader();
             var requestUrl = $"{entityId}";
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.GetAsync(requestUrl, CancellationToken.None)
+            using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<BookDTO>(response, cancellationToken);
@@ -43,8 +39,7 @@ namespace Core.Library.Clean.AdditionalService
             AddCorrelationIdHeader();
             var requestUrl = $"SearchByBook/{searchValue}";
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.GetAsync(requestUrl, CancellationToken.None)
+            using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<IEnumerable<BookDTO>>(response, cancellationToken);
@@ -54,8 +49,7 @@ namespace Core.Library.Clean.AdditionalService
             AddCorrelationIdHeader();
             var requestUrl = $"SearchByPersonId/{foreignKeyId}";
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.GetAsync(requestUrl, CancellationToken.None)
+            using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<IEnumerable<BookDTO>>(response, cancellationToken);
@@ -68,8 +62,7 @@ namespace Core.Library.Clean.AdditionalService
 
             using var content = CreateJsonContent(entity);
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.PutAsync(requestUrl, content, CancellationToken.None)
+            using var response = await httpClient.PutAsync(requestUrl, content, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<long>(response, cancellationToken);
@@ -82,8 +75,7 @@ namespace Core.Library.Clean.AdditionalService
 
             using var content = CreateJsonContent(entities);
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.PutAsync(requestUrl, content, CancellationToken.None)
+            using var response = await httpClient.PutAsync(requestUrl, content, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<long>(response, cancellationToken);
@@ -96,8 +88,7 @@ namespace Core.Library.Clean.AdditionalService
 
             using var content = CreateJsonContent(entity);
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.PostAsync(requestUrl, content, CancellationToken.None)
+            using var response = await httpClient.PostAsync(requestUrl, content, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<BookDTO>(response, cancellationToken);
@@ -110,8 +101,7 @@ namespace Core.Library.Clean.AdditionalService
 
             using var content = CreateJsonContent(entities);
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.PostAsync(requestUrl, content, CancellationToken.None)
+            using var response = await httpClient.PostAsync(requestUrl, content, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<IEnumerable<BookDTO>>(response, cancellationToken);
@@ -122,8 +112,7 @@ namespace Core.Library.Clean.AdditionalService
             AddCorrelationIdHeader();
             var requestUrl = $"{entityId}";
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.DeleteAsync(requestUrl, CancellationToken.None)
+            using var response = await httpClient.DeleteAsync(requestUrl, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<long>(response, cancellationToken);
@@ -134,8 +123,7 @@ namespace Core.Library.Clean.AdditionalService
             AddCorrelationIdHeader();
             var requestUrl = $"Many";
 
-            // Don't pass cancellationToken to HttpClient - Polly manages timeout/cancellation internally
-            using var response = await httpClient.DeleteAsync(requestUrl, CancellationToken.None)
+            using var response = await httpClient.DeleteAsync(requestUrl, cancellationToken)
                 .ConfigureAwait(false);
 
             return await HandleResponseAsync<long>(response, cancellationToken);

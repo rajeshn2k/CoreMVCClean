@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using Newtonsoft.Json;
 using Serilog;
 using System.Diagnostics;
 
@@ -27,7 +25,7 @@ namespace Core.MVC.Clean.Controllers
                 ["Person API Url"] = configuration["personAPIUrl"]
             };
 
-            Log.Information("Runtime Environment: {@RuntimeInfo}", runtimeInfo);
+            Log.Debug("Runtime Environment: {@RuntimeInfo}", runtimeInfo);
 
             return View(runtimeInfo);
         }

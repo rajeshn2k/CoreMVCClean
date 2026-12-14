@@ -1,8 +1,7 @@
 using Core.Library.Clean.AdditionalService;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Net.Http.Headers;
-using Polly.CircuitBreaker;
-using Polly.Timeout;
+using Serilog;
 
 namespace Core.MVC.Clean;
 
@@ -10,12 +9,10 @@ public sealed class GlobalExceptionHandler
 {
     private const string ErrorPath = "/Home/Error";
     private readonly RequestDelegate _next;
-    private readonly ILogger<GlobalExceptionHandler> _logger;
 
-    public GlobalExceptionHandler(RequestDelegate next, ILogger<GlobalExceptionHandler> logger)
+    public GlobalExceptionHandler(RequestDelegate next)
     {
         _next = next;
-        _logger = logger;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -32,16 +29,14 @@ public sealed class GlobalExceptionHandler
 
     private async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        var correlationId = context.GetCorrelationId();
-
-        LogException(exception, correlationId);
+        LogException(exception, "Unhandled Exception");
 
         /*
          * If the response has already started, we cannot safely replace it.
          */
         if (context.Response.HasStarted)
         {
-            _logger.LogWarning("[CorrelationId: {CorrelationId}] Response has already started. Exception cannot be handled by GlobalExceptionHandler.", correlationId);
+            Log.Warning("Response has already started. Exception cannot be handled by GlobalExceptionHandler.");
 
             throw exception;
         }
@@ -62,7 +57,7 @@ public sealed class GlobalExceptionHandler
             context.Response.Clear();
             context.Response.StatusCode = statusCode;
 
-            await WriteJsonErrorResponseAsync(context, exception, correlationId, statusCode);
+            await WriteJsonErrorResponseAsync(context, exception, context.GetCorrelationId(), statusCode);
 
             return;
         }
@@ -122,24 +117,16 @@ public sealed class GlobalExceptionHandler
 
     private void LogException(
         Exception exception,
-        string correlationId)
+        string message)
     {
         switch (exception)
         {
-            case BrokenCircuitException:
-                _logger.LogWarning(exception, "[CorrelationId: {CorrelationId}] Polly circuit breaker is open.", correlationId);
-                break;
-
-            case TimeoutRejectedException:
-                _logger.LogWarning(exception, "[CorrelationId: {CorrelationId}] Polly timeout occurred.", correlationId);
-                break;
-
             case ApiException apiException:
-                _logger.LogError(exception, "[CorrelationId: {CorrelationId}] API Error. Code={ErrorCode}, StatusCode={StatusCode}, Message={Message}", correlationId, apiException.ErrorCode, apiException.StatusCode, apiException.Message);
+                Log.Error(exception, "[CorrelationId: {CorrelationId}] API Error. Code={ErrorCode}, StatusCode={StatusCode}, Message={Message}", message, apiException.ErrorCode, apiException.StatusCode, apiException.Message);
                 break;
 
             default:
-                _logger.LogError(exception, "[CorrelationId: {CorrelationId}] Unhandled exception.", correlationId);
+                Log.Error(exception, message);
                 break;
         }
     }
@@ -152,12 +139,6 @@ public sealed class GlobalExceptionHandler
                 when apiException.StatusCode >= 400 &&
                      apiException.StatusCode <= 599
                 => apiException.StatusCode,
-
-            BrokenCircuitException
-                => StatusCodes.Status503ServiceUnavailable,
-
-            TimeoutRejectedException
-                => StatusCodes.Status503ServiceUnavailable,
 
             HttpRequestException
                 => StatusCodes.Status502BadGateway,
@@ -178,8 +159,6 @@ public sealed class GlobalExceptionHandler
         var errorCode = exception switch
         {
             ApiException apiException => apiException.ErrorCode,
-            BrokenCircuitException => "POLLY_CIRCUIT_OPEN",
-            TimeoutRejectedException => "POLLY_TIMEOUT",
             HttpRequestException => "HTTP_REQUEST_ERROR",
             TaskCanceledException => "REQUEST_TIMEOUT",
             _ => "UNHANDLED_EXCEPTION"

@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using System.Text;
 
@@ -9,14 +8,10 @@ namespace Core.Library.Clean.AdditionalService
     {
         protected readonly HttpClient httpClient;
         protected readonly IHttpContextAccessor httpContextAccessor;
-        protected readonly ILogger<BaseDirector> logger;
-
-        protected BaseDirector(HttpClient _httpClient, IHttpContextAccessor _httpContextAccessor, ILogger<BaseDirector> logger)
+        protected BaseDirector(HttpClient _httpClient, IHttpContextAccessor _httpContextAccessor)
         {
             httpClient = _httpClient;
             httpContextAccessor = _httpContextAccessor;
-            this.logger = logger;
-            Console.WriteLine(httpClient.BaseAddress);
         }
 
         protected void AddCorrelationIdHeader()
