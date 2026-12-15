@@ -29,8 +29,7 @@ public sealed class GlobalExceptionHandler
 
     private async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        LogException(exception, "Unhandled Exception");
-
+        Log.Error(exception, "Unhandled Exception");
         /*
          * If the response has already started, we cannot safely replace it.
          */
@@ -113,22 +112,6 @@ public sealed class GlobalExceptionHandler
          * Execute the remaining middleware pipeline again.
          */
         await _next(context);
-    }
-
-    private void LogException(
-        Exception exception,
-        string message)
-    {
-        switch (exception)
-        {
-            case ApiException apiException:
-                Log.Error(exception, "[CorrelationId: {CorrelationId}] API Error. Code={ErrorCode}, StatusCode={StatusCode}, Message={Message}", message, apiException.ErrorCode, apiException.StatusCode, apiException.Message);
-                break;
-
-            default:
-                Log.Error(exception, message);
-                break;
-        }
     }
 
     private static int GetStatusCode(Exception exception)

@@ -9,7 +9,6 @@ namespace Core.Library.Clean.AdditionalService
             IHttpContextAccessor _httpContextAccessor) 
             : base(_httpClient, _httpContextAccessor)
         {
-            Console.WriteLine(httpClient.BaseAddress);
         }
 
         public async Task<IEnumerable<PersonDTO>> GetEntitiesAsync(CancellationToken cancellationToken)

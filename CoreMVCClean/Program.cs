@@ -37,7 +37,6 @@ namespace Core.MVC.Clean
 
             app.UseMiddleware<CorrelationIdMiddleware>();
 
-
             // Serilog request logging
             app.UseCustomSerilogRequestLogging();
 
