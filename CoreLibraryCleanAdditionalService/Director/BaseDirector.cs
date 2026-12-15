@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.Text;
 
 namespace Core.Library.Clean.AdditionalService
@@ -7,22 +6,9 @@ namespace Core.Library.Clean.AdditionalService
     abstract public class BaseDirector
     {
         protected readonly HttpClient httpClient;
-        protected readonly IHttpContextAccessor httpContextAccessor;
-        protected BaseDirector(HttpClient _httpClient, IHttpContextAccessor _httpContextAccessor)
+        protected BaseDirector(HttpClient _httpClient)
         {
             httpClient = _httpClient;
-            httpContextAccessor = _httpContextAccessor;
-        }
-
-        protected void AddCorrelationIdHeader()
-        {
-            var correlationId = httpContextAccessor.GetCorrelationId();
-
-            if (!string.IsNullOrEmpty(correlationId))
-            {
-                httpClient.DefaultRequestHeaders.Remove("X-Correlation-ID");
-                httpClient.DefaultRequestHeaders.Add("X-Correlation-ID", correlationId);
-            }
         }
 
         protected static StringContent CreateJsonContent(object content)

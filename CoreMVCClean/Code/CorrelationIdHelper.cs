@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Http;
-
 namespace Core.Library.Clean.AdditionalService
 {
     /// <summary>

@@ -10,6 +10,8 @@ namespace Core.MVC.Clean
         {
             services.AddHttpContextAccessor();
 
+            services.AddTransient<CorrelationIdHandler>();
+
             // --------------------------------------------------
             // Book API
             // --------------------------------------------------
@@ -17,7 +19,7 @@ namespace Core.MVC.Clean
             services.AddHttpClient<BookDirector>(client =>
             {
                 client.BaseAddress = new Uri(configuration["bookAPIUrl"]!);
-            });
+            }).AddHttpMessageHandler<CorrelationIdHandler>();
 
             // --------------------------------------------------
             // Person API
@@ -26,7 +28,7 @@ namespace Core.MVC.Clean
             services.AddHttpClient<PersonDirector>(client =>
             {
                 client.BaseAddress = new Uri(configuration["personAPIUrl"]!);
-            });
+            }).AddHttpMessageHandler<CorrelationIdHandler>();
 
             return services;
         }

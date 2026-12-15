@@ -1,19 +1,14 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace Core.Library.Clean.AdditionalService
+﻿namespace Core.Library.Clean.AdditionalService
 {
     public class BookDirector : BaseDirector, IEntityDirector<BookDTO, BookCreateDTO>
     {
-        public BookDirector(
-            HttpClient _httpClient, 
-            IHttpContextAccessor _httpContextAccessor) 
-            : base(_httpClient, _httpContextAccessor)
+        public BookDirector(HttpClient _httpClient)
+            : base(_httpClient)
         {
         }
 
         public async Task<IEnumerable<BookDTO>> GetEntitiesAsync(CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = "";
 
             using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
@@ -24,7 +19,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<BookDTO> GetEntityByIdAsync(string entityId, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"{entityId}";
 
             using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
@@ -35,7 +29,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<IEnumerable<BookDTO>> SearchEntitiesAsync(string searchValue, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"SearchByBook/{searchValue}";
 
             using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
@@ -45,7 +38,6 @@ namespace Core.Library.Clean.AdditionalService
         }
         public async Task<IEnumerable<BookDTO>> SearchEntitiesByForeignIdAsync(string foreignKeyId, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"SearchByPersonId/{foreignKeyId}";
 
             using var response = await httpClient.GetAsync(requestUrl, cancellationToken)
@@ -56,7 +48,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<long> UpdateEntityByIdAsync(string entityId, BookDTO entity, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"{entityId}";
 
             using var content = CreateJsonContent(entity);
@@ -69,7 +60,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<long> UpdateEntitiesAsync(IEnumerable<string> entityIds, IEnumerable<BookDTO> entities, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"Many/{entityIds}";
 
             using var content = CreateJsonContent(entities);
@@ -82,7 +72,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<BookDTO> CreateEntityAsync(BookCreateDTO entity, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = "";
 
             using var content = CreateJsonContent(entity);
@@ -95,7 +84,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<IEnumerable<BookDTO>> CreateEntitiesAsync(IEnumerable<BookCreateDTO> entities, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = "Many";
 
             using var content = CreateJsonContent(entities);
@@ -108,7 +96,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<long> DeleteEntityByIdAsync(string entityId, CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"{entityId}";
 
             using var response = await httpClient.DeleteAsync(requestUrl, cancellationToken)
@@ -119,7 +106,6 @@ namespace Core.Library.Clean.AdditionalService
 
         public async Task<long> DeleteEntitiesAsync(CancellationToken cancellationToken)
         {
-            AddCorrelationIdHeader();
             var requestUrl = $"Many";
 
             using var response = await httpClient.DeleteAsync(requestUrl, cancellationToken)

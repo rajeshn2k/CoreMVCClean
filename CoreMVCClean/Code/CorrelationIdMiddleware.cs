@@ -21,7 +21,7 @@ namespace Core.MVC.Clean
         {
             var correlationId = context.Request.Headers[CorrelationIdHeader].FirstOrDefault();
 
-            if (string.IsNullOrEmpty(correlationId))
+            if (string.IsNullOrWhiteSpace(correlationId) || correlationId.Length > 128)
             {
                 correlationId = Guid.NewGuid().ToString();
             }

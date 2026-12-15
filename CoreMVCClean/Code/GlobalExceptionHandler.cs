@@ -1,7 +1,6 @@
 using Core.Library.Clean.AdditionalService;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Net.Http.Headers;
-using Serilog;
 
 namespace Core.MVC.Clean;
 
@@ -9,10 +8,12 @@ public sealed class GlobalExceptionHandler
 {
     private const string ErrorPath = "/Home/Error";
     private readonly RequestDelegate _next;
+    private readonly ILogger<GlobalExceptionHandler> _logger;
 
-    public GlobalExceptionHandler(RequestDelegate next)
+    public GlobalExceptionHandler(RequestDelegate next, ILogger<GlobalExceptionHandler> logger)
     {
         _next = next;
+        _logger = logger;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -29,13 +30,13 @@ public sealed class GlobalExceptionHandler
 
     private async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        Log.Error(exception, "Unhandled Exception");
+        _logger.LogError(exception, "Unhandled Exception");
         /*
          * If the response has already started, we cannot safely replace it.
          */
         if (context.Response.HasStarted)
         {
-            Log.Warning("Response has already started. Exception cannot be handled by GlobalExceptionHandler.");
+            _logger.LogWarning("Response has already started. Exception cannot be handled by GlobalExceptionHandler.");
 
             throw exception;
         }
