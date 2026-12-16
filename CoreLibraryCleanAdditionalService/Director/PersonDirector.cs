@@ -2,8 +2,7 @@
 {
     public class PersonDirector : BaseDirector, IEntityDirector<PersonDTO, PersonCreateDTO>
     {
-        public PersonDirector(
-            HttpClient _httpClient)
+        public PersonDirector(HttpClient _httpClient)
             : base(_httpClient)
         {
         }

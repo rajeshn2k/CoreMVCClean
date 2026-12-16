@@ -4,7 +4,12 @@ using System.Security.Claims;
 namespace Core.MVC.Clean
 {
     /// <summary>
-    /// Middleware to handle correlation IDs for request tracing
+    /// **INCOMING CALL**
+    /// ASP.NET Core Middleware that manages Correlation IDs for incoming HTTP requests and adds useful information to application logs.
+    /// 1. Gets or generates a Correlation ID for every incoming request.
+    /// 2. Stores the Correlation ID in HttpContext.Items.
+    /// 3. Adds request information(Correlation ID, User ID, URL, HTTP method) to Serilog logs.
+    /// 4. Returns the Correlation ID in the HTTP response header.
     /// </summary>
     public class CorrelationIdMiddleware
     {

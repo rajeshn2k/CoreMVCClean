@@ -31,7 +31,7 @@ namespace Core.MVC.Clean.Controllers
             var path = exceptionFeature?.Path
                        ?? HttpContext.Request.Path;
 
-            var correlationId = HttpContext.GetCorrelationId();
+            var correlationId = HttpContext?.Items["CorrelationId"]?.ToString();
 
             var model = new ErrorViewModel
             {

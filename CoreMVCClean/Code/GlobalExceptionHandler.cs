@@ -54,10 +54,12 @@ public sealed class GlobalExceptionHandler
          */
         if (IsJsonRequest(context))
         {
+            string CorrelationId = context?.Items["CorrelationId"]?.ToString();
+
             context.Response.Clear();
             context.Response.StatusCode = statusCode;
 
-            await WriteJsonErrorResponseAsync(context, exception, context.GetCorrelationId(), statusCode);
+            await WriteJsonErrorResponseAsync(context, exception, CorrelationId, statusCode);
 
             return;
         }

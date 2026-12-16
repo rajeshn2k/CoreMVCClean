@@ -1,8 +1,11 @@
 ﻿
-using System.Net.Http;
-
 namespace Core.MVC.Clean
 {
+    /// <summary>
+    /// **OUTGOING CALLS**
+    /// Automatically adds a Correlation ID to OUTGOING HTTP requests.
+    /// It tracks a single request across multiple services or microservices.
+    /// </summary>
     public class CorrelationIdHandler : DelegatingHandler
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
