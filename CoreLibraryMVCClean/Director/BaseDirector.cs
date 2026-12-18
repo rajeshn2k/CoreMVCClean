@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System.Text;
 
-namespace Core.Library.Clean.AdditionalService
+namespace Core.Library.MVC.Clean
 {
     abstract public class BaseDirector
     {

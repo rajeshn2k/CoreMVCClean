@@ -1,4 +1,4 @@
-namespace Core.Library.Clean.AdditionalService
+namespace Core.Library.MVC.Clean
 {
     /// <summary>
     /// Standardized error codes for API responses

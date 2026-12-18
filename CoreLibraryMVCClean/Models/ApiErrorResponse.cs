@@ -1,4 +1,4 @@
-namespace Core.Library.Clean.AdditionalService
+namespace Core.Library.MVC.Clean
 {
     /// <summary>
     /// Standardized API error response wrapper

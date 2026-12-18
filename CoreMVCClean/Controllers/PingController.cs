@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Serilog;
 using System.Diagnostics;
 
 namespace Core.MVC.Clean.Controllers
@@ -8,9 +7,12 @@ namespace Core.MVC.Clean.Controllers
     {
         private readonly IConfiguration configuration;
 
-        public PingController(IConfiguration configuration)
+        private readonly ILogger<PingController> _logger;
+
+        public PingController(IConfiguration configuration, ILogger<PingController> logger)
         {
             this.configuration = configuration;
+            _logger = logger;
         }
 
         public IActionResult Index()
@@ -25,7 +27,7 @@ namespace Core.MVC.Clean.Controllers
                 ["Person API Url"] = configuration["personAPIUrl"]
             };
 
-            Log.Debug("Runtime Environment: {@RuntimeInfo}", runtimeInfo);
+            _logger.LogDebug("Runtime Environment: {@RuntimeInfo}", runtimeInfo);
 
             return View(runtimeInfo);
         }

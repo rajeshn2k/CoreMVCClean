@@ -1,5 +1,5 @@
 ﻿
-namespace Core.Library.Clean.AdditionalService
+namespace Core.Library.MVC.Clean
 {
     public interface IEntityDirector<TEntity, TCreate>
         where TEntity : class
@@ -24,7 +24,5 @@ namespace Core.Library.Clean.AdditionalService
         Task<long> DeleteEntityByIdAsync(string entityId, CancellationToken cancellationToken);
 
         Task<long> DeleteEntitiesAsync(CancellationToken cancellationToken);
-
-        //Task<IEnumerable<TEntity>> LoadAllEntityForNewDatabase(CancellationToken cancellationToken);
     }
 }

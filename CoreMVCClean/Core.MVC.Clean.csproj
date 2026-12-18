@@ -17,6 +17,6 @@
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\CoreLibraryCleanAdditionalService\Core.Library.Clean.AdditionalService.csproj" />
+    <ProjectReference Include="..\CoreLibraryMVCClean\Core.Library.MVC.Clean.csproj" />
   </ItemGroup>
 </Project>
