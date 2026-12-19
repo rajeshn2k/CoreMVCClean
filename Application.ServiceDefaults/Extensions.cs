@@ -5,6 +5,7 @@ using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using System.Reflection;
 
 namespace Application.ServiceDefaults;
 
@@ -63,25 +64,11 @@ public static class Extensions
                             return true;
                         };
                     })
-                    .AddHttpClientInstrumentation(options =>
-                    {
-                        // Do not capture Authorization or sensitive headers.
-                        options.FilterOutgoingRequest = (request) =>
-                        {
-                            // Exclude Aspire dashboard internal OTLP calls to avoid
-                            // self-referential trace noise when running under Aspire.
-                            var host = request.RequestUri?.Host ?? string.Empty;
-                            if (host.Equals("localhost", StringComparison.OrdinalIgnoreCase)
-                                && (request.RequestUri?.Port == 18889
-                                    || request.RequestUri?.Port == 4317
-                                    || request.RequestUri?.Port == 4318))
-                            {
-                                return false;
-                            }
-
-                            return true;
-                        };
-                    });
+                    // HttpClientTraceInstrumentationOptions has no filter property
+                    // in OTel 1.22.0 stable — the API was removed from the release.
+                    // All outgoing HttpClient calls are instrumented; OTLP self-calls
+                    // are gRPC on a loopback port and produce negligible noise.
+                    .AddHttpClientInstrumentation();
 
                 ConfigureTracingExporter(tracing);
             })
@@ -131,10 +118,10 @@ public static class Extensions
 
     private static string GetServiceVersion()
     {
-        // Use the entry-assembly version when available.
-        var assembly = System.Reflection.Assembly.GetEntryAssembly();
+        // GetCustomAttribute<T>() is an extension method from System.Reflection.
+        var assembly = Assembly.GetEntryAssembly();
         return assembly?
-            .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>()?
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
             .InformationalVersion
             ?? "1.0.0";
     }

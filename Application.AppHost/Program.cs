@@ -7,7 +7,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 // Aspire injects OTLP environment variables into the MVC process
 // automatically when it starts under AppHost orchestration.
 // ------------------------------------------------------------------
-var mvcApp = builder.AddDotnetProject("core-mvc-clean", "../CoreMVCClean/Core.MVC.Clean.csproj")
-    .WithLaunchProfile("Core.MVC.Clean.Development");
+// WithLaunchProfile is not available on DotnetProjectResource.
+// Aspire selects the default launch profile from launchSettings.json automatically.
+var mvcApp = builder.AddDotnetProject("core-mvc-clean", "../CoreMVCClean/Core.MVC.Clean.csproj");
 
 builder.Build().Run();
