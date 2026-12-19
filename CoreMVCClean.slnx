@@ -6,4 +6,6 @@
   </Folder>
   <Project Path="CoreLibraryMVCClean/Core.Library.MVC.Clean.csproj" />
   <Project Path="CoreMVCClean/Core.MVC.Clean.csproj" />
+  <Project Path="Application.ServiceDefaults/Application.ServiceDefaults.csproj" />
+  <Project Path="Application.AppHost/Application.AppHost.csproj" />
 </Solution>

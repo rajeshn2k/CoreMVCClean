@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Extensions.cs(69,33): error CS1061: 'HttpClientTraceInstrumentationOptions' does not contain a definition for 'FilterOutgoingRequest' and no accessible extension method 'FilterOutgoingRequest' accepting a first argument of type 'HttpClientTraceInstrumentationOptions' could be found (are you missing a using directive or an assembly reference?) [d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Application.ServiceDefaults.csproj]
+d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Extensions.cs(137,13): error CS1061: 'Assembly' does not contain a definition for 'GetCustomAttribute' and no accessible extension method 'GetCustomAttribute' accepting a first argument of type 'Assembly' could be found (are you missing a using directive or an assembly reference?) [d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Application.ServiceDefaults.csproj]
+
+Build FAILED.
+
+d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Extensions.cs(69,33): error CS1061: 'HttpClientTraceInstrumentationOptions' does not contain a definition for 'FilterOutgoingRequest' and no accessible extension method 'FilterOutgoingRequest' accepting a first argument of type 'HttpClientTraceInstrumentationOptions' could be found (are you missing a using directive or an assembly reference?) [d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Application.ServiceDefaults.csproj]
+d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Extensions.cs(137,13): error CS1061: 'Assembly' does not contain a definition for 'GetCustomAttribute' and no accessible extension method 'GetCustomAttribute' accepting a first argument of type 'Assembly' could be found (are you missing a using directive or an assembly reference?) [d:\RepoDownload\Git\CoreMVCClean\Application.ServiceDefaults\Application.ServiceDefaults.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:01.03
