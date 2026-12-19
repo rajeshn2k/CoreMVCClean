@@ -1,0 +1,5 @@
+'IResourceBuilder<DotnetProjectResource>' does not contain a definition for 'WithLaunchProfile' and no accessible extension method 'WithLaunchProfile' accepting a first argument of type 'IResourceBuilder<DotnetProjectResource>' could be found (are you missing a using directive or an assembly reference?)
+
+'HttpClientTraceInstrumentationOptions' does not contain a definition for 'FilterOutgoingRequest' and no accessible extension method 'FilterOutgoingRequest' accepting a first argument of type 'HttpClientTraceInstrumentationOptions' could be found (are you missing a using directive or an assembly reference?)
+
+'Assembly' does not contain a definition for 'GetCustomAttribute' and no accessible extension method 'GetCustomAttribute' accepting a first argument of type 'Assembly' could be found (are you missing a using directive or an assembly reference?)
